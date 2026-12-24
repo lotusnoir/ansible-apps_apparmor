@@ -44,6 +44,12 @@
         file_type: link
       register: __apparmor_force_complain
 
+    - name: Find disabled profiles
+      ansible.builtin.find:
+        paths: /etc/apparmor.d/disable
+        file_type: any
+      register: __apparmor_disabled
+
     - name: List existing profiles
       ansible.builtin.find:
         paths: /etc/apparmor.d
@@ -58,4 +64,6 @@
         {{ (__apparmor_complain.files + __apparmor_force_complain.files)
            | map(attribute='path') | map('basename') | unique
            | intersect(__apparmor_profiles.files | map(attribute='path') | map('basename'))
+           | difference(__apparmor_disabled.files | map(attribute='path') | map('basename'))
+           | reject('search', '([.]dpkg-(new|old|dist|bak|remove)|[.]orig|[.]rej|~)$')
            | difference(apparmor_enforce_exclude) | sort }}
