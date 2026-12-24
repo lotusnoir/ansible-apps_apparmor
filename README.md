@@ -28,6 +28,20 @@ none
 | Ubuntu | jammy, noble, resolute |
 | Debian | bullseye, bookworm, trixie |
 
+## Benchmark
+
+Mean time spent in the role during its CI tests, in a container. The second run has nothing to change.
+
+| Distribution | First run | Second run | Tests |
+|--------------|----------:|-----------:|------:|
+| debian11 | 7.8 s | 2.4 s | 1 |
+| debian12 | 7.9 s | 2.5 s | 1 |
+| debian13 | 9.6 s | 3.0 s | 1 |
+| ubuntu22 | 24.9 s | 6.6 s | 1 |
+| ubuntu24 | 27.2 s | 5.7 s | 1 |
+| ubuntu26 | 14.5 s | 4.5 s | 1 |
+| **Mean** | **15.3 s** | **4.1 s** | 6 |
+
 ## Role variables
 
 See [variables](/defaults/main.yml) for the full list with raw defaults.
